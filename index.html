@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MEDFRUITS GLOBAL | Trading internacional de frutas y hortalizas. Suministro en España y exportación europea bajo demanda.">
+<title>MEDFRUITS GLOBAL | International Fruit & Vegetable Trading</title>
+<style>
+:root{
+ --green:#075b32;--green2:#0b7540;--lime:#83c51c;--red:#df2634;--orange:#ef7900;
+ --yellow:#e8c900;--ink:#171b18;--muted:#66716a;--paper:#fbfcf8;--line:#e6ebe4;
+ --white:#fff;--shadow:0 18px 55px rgba(14,49,29,.10);--radius:22px
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+.topline{height:5px;background:linear-gradient(90deg,var(--lime) 0 25%,var(--green) 25% 50%,var(--red) 50% 70%,var(--orange) 70% 88%,var(--yellow) 88%)}
+header{position:sticky;top:0;z-index:20;background:rgba(251,252,248,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(230,235,228,.85)}
+.nav{height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}.brand img{width:74px;height:74px;object-fit:contain}
+.brandtext{font-weight:850;letter-spacing:.08em;font-size:17px;line-height:1.05}.brandtext span{display:block;font-weight:500;letter-spacing:.28em;font-size:11px;margin-top:7px;color:var(--green)}
+nav{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:650;color:#35423a}
+nav a:hover{color:var(--green2)}.navcta{background:var(--green);color:white;padding:12px 18px;border-radius:999px}
+.menu{display:none;border:1px solid var(--line);background:white;border-radius:12px;padding:9px 12px;font-size:20px}
+.hero{padding:76px 0 68px;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #e8eee4;border-radius:50%;right:-210px;top:-150px;box-shadow:0 0 0 45px rgba(131,197,28,.035),0 0 0 95px rgba(7,91,50,.025);pointer-events:none}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+.eyebrow:before{content:"";width:30px;height:2px;background:var(--lime)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:48px}
+h1{font-size:clamp(42px,5.4vw,70px);line-height:1.02;letter-spacing:-.055em;margin:22px 0 22px;max-width:680px}
+h1 em{font-style:normal;color:var(--green)}
+.lead{font-size:17px;color:#58645c;max-width:580px;line-height:1.75}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 21px;border-radius:999px;font-weight:750;font-size:13px;border:1px solid var(--green);transition:.2s}
+.btn.primary{background:var(--green);color:#fff}.btn.primary:hover{background:var(--green2);transform:translateY(-2px)}
+.btn.secondary{color:var(--green);background:transparent}.btn.secondary:hover{background:#edf4ec}
+.hero-visual{height:440px;position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(145deg,#e7f0e2,#f8f4e9);box-shadow:var(--shadow)}
+.hero-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.visual-caption{position:absolute;left:22px;right:22px;bottom:22px;padding:18px 20px;border-radius:17px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px)}
+.visual-caption b{display:block;font-size:14px;color:var(--green)}.visual-caption span{font-size:12px;color:var(--muted)}
+.trustline{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.trustgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:22px 0}
+.trustitem{display:flex;align-items:center;gap:12px}.trusticon{width:38px;height:38px;border-radius:12px;background:#edf4e9;color:var(--green);display:grid;place-items:center;font-size:18px}
+.trustitem b{font-size:13px;display:block}.trustitem span{font-size:11px;color:var(--muted)}
+section{padding:82px 0}.sectionhead{max-width:700px;margin-bottom:32px}.sectionhead h2{font-size:clamp(30px,4vw,45px);line-height:1.08;letter-spacing:-.04em;margin:13px 0}
+.sectionhead p{color:var(--muted);font-size:15px;line-height:1.75}
+.tabs-section{background:#f1f5ee}
+.tabs{display:flex;gap:8px;padding:7px;background:#e5ebe2;border-radius:999px;width:max-content;max-width:100%;margin-bottom:28px}
+.tab{border:0;background:transparent;color:#59665d;padding:13px 22px;border-radius:999px;font:inherit;font-weight:750;font-size:13px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--green);color:#fff;box-shadow:0 5px 16px rgba(7,91,50,.17)}
+.panel{display:none}.panel.active{display:block}
+.panelgrid{display:grid;grid-template-columns:.82fr 1.18fr;gap:30px;align-items:stretch}
+.panelintro{background:var(--green);color:#fff;border-radius:var(--radius);padding:34px;display:flex;flex-direction:column;justify-content:space-between;min-height:320px}
+.panelintro .eyebrow{color:#d5edbd}.panelintro h3{font-size:29px;line-height:1.12;letter-spacing:-.035em;margin:18px 0}
+.panelintro p{font-size:14px;color:#e0eae2;line-height:1.75}.panelintro small{color:#d0e2d3;font-size:11px}
+.product-area{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.product-area h4{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--green);margin:0 0 18px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.product{border:1px solid #edf0eb;border-radius:13px;padding:13px 12px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:9px;background:#fff}
+.product i{width:8px;height:8px;display:block;border-radius:50%;background:var(--lime);flex:none}
+.note{margin-top:20px;color:#69756c;font-size:11px;line-height:1.7}
+.exportgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.exportcard{border:1px solid var(--line);border-radius:17px;padding:22px;background:#fff}
+.exportcard .num{font-size:11px;color:var(--lime);font-weight:900;letter-spacing:.12em}
+.exportcard h4{margin:9px 0 7px;font-size:18px}.exportcard p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.aboutvisual{height:380px;border-radius:26px;overflow:hidden;background:#eaf1e6}
+.aboutvisual img{width:100%;height:100%;object-fit:cover}
+.aboutcopy h2{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.04em;margin:14px 0}
+.aboutcopy p{color:var(--muted);font-size:14px;line-height:1.85}
+.values{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.values span{border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:11px;font-weight:700;color:var(--green);background:white}
+.contact{background:#102f20;color:white;padding:76px 0}
+.contactgrid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.contact h2{font-size:clamp(32px,4vw,48px);line-height:1.06;letter-spacing:-.04em;margin:14px 0}
+.contact p{color:#d1dfd5;font-size:14px;line-height:1.8}
+.contactlinks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.contactlink{padding:17px;border:1px solid rgba(255,255,255,.17);border-radius:15px;min-width:0}
+.contactlink span{display:block;color:#a8c4af;font-size:10px;text-transform:uppercase;letter-spacing:.13em;margin-bottom:6px}
+.contactlink b{font-size:13px;overflow-wrap:anywhere}
+.contact .btn{border-color:#d6e8d8;color:#fff;margin-top:16px}
+footer{background:#0b2418;color:#c5d3c9;padding:24px 0;font-size:11px}
+.foot{display:flex;justify-content:space-between;gap:18px;align-items:center}
+.foot strong{color:#fff;letter-spacing:.1em}
+@media(max-width:850px){nav{display:none;position:absolute;top:88px;left:0;right:0;background:#fff;padding:22px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.hero-grid,.panelgrid,.aboutgrid,.contactgrid{grid-template-columns:1fr}.hero{padding:54px 0}.hero-visual{height:330px}.trustgrid{grid-template-columns:1fr;gap:14px}.aboutvisual{height:300px}}
+@media(max-width:560px){.wrap{width:min(100% - 30px,1160px)}.nav{height:76px}.brand img{width:58px;height:58px}.brandtext{font-size:14px}nav{top:76px}.hero-visual{height:270px}.tabs{width:100%;border-radius:16px;flex-direction:column}.tab{width:100%}.products{grid-template-columns:repeat(2,1fr)}.exportgrid,.contactlinks{grid-template-columns:1fr}.product-area,.panelintro{padding:22px}section{padding:62px 0}.foot{flex-direction:column;align-items:flex-start}}
+.product img{width:100%;height:130px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block}.product{display:block;text-align:center;padding:8px}\n</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#inicio" aria-label="MEDFRUITS GLOBAL inicio">
+   <img src="assets/logo-medfruits.webp" alt="Logotipo MEDFRUITS GLOBAL">
+   <div class="brandtext">MEDFRUITS<span>GLOBAL</span></div>
+  </a>
+  <nav id="nav">
+   <a href="#inicio">Inicio</a><a href="#oferta">Nuestra oferta</a><a href="#nosotros">Quiénes somos</a><a href="#contacto" class="navcta">Contacto comercial</a>
+  </nav>
+  <button class="menu" id="menu" aria-label="Abrir menú">☰</button>
+ </div>
+</header>
+<main>
+<section class="hero" id="inicio">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">International fruit & vegetable trading</div>
+   <h1>Fruta y hortaliza.<br><em>Conexiones sin fronteras.</em></h1>
+   <p class="lead">Conectamos oferta hortofrutícola internacional con el mercado español y desarrollamos oportunidades de suministro para compradores de otros países europeos.</p>
+   <div class="actions">
+    <a class="btn primary" href="#oferta">Descubrir nuestra oferta <span>→</span></a>
+    <a class="btn secondary" href="https://wa.me/34612421012" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+   </div>
+  </div>
+  <div class="hero-visual">
+   <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85" alt="Selección de frutas y hortalizas frescas">
+   <div class="visual-caption"><b>MEDFRUITS GLOBAL</b><span>Sourcing · Trading · European markets</span></div>
+  </div>
+ </div>
+</section>
+<div class="trustline"><div class="wrap trustgrid">
+ <div class="trustitem"><div class="trusticon">↗</div><div><b>Producto internacional en España</b><span>Con foco inicial en origen Marruecos</span></div></div>
+ <div class="trustitem"><div class="trusticon">◎</div><div><b>Producto nacional español</b><span>Suministro según solicitud y disponibilidad</span></div></div>
+ <div class="trustitem"><div class="trusticon">⇄</div><div><b>Exportación europea</b><span>Operaciones bajo demanda</span></div></div>
+</div></div>
+<section class="tabs-section" id="oferta">
+ <div class="wrap">
+  <div class="sectionhead">
+   <div class="eyebrow">Nuestra oferta comercial</div>
+   <h2>Dos vías. Un mismo compromiso.</h2>
+   <p>Trabajamos con producto internacional para el mercado español y coordinamos oportunidades de exportación hacia otros mercados europeos bajo demanda.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Mercados y productos">
+   <button class="tab" id="tab-es" role="tab" aria-selected="true" aria-controls="panel-es">Mercado español</button>
+   <button class="tab" id="tab-eu" role="tab" aria-selected="false" aria-controls="panel-eu">Exportación europea</button>
+  </div>
+  <div class="panel active" id="panel-es" role="tabpanel" aria-labelledby="tab-es">
+   <div class="panelgrid">
+    <div class="panelintro">
+     <div><div class="eyebrow">Origen internacional</div><h3>Producto de Marruecos para el mercado español.</h3><p>Una selección de frutas y hortalizas marroquíes para compradores profesionales en España. La disponibilidad se confirma según temporada, especificaciones y volumen.</p></div>
+     <small>ORIGEN · MARRUECOS &nbsp; / &nbsp; DESTINO · ESPAÑA</small>
+    </div>
+    <div class="product-area">
+     <h4>Catálogo previsto · Marruecos</h4>
+      <div class="products">
+      <div class="product"><img src="assets/products/sandia.jpg" alt="Sandía" loading="lazy"><span>Sandía</span></div>
+      <div class="product"><img src="assets/products/melon.jpg" alt="Melón" loading="lazy"><span>Melón</span></div>
+      <div class="product"><img src="assets/products/tomate-daniela.jpg" alt="Tomate Daniela" loading="lazy"><span>Tomate Daniela</span></div>
+      <div class="product"><img src="assets/products/naranja.jpg" alt="Naranja Maroc Late" loading="lazy"><span>Naranja Maroc Late</span></div>
+      <div class="product"><img src="assets/products/judia-bobby.jpg" alt="Judía Bobby" loading="lazy"><span>Judía Bobby</span></div>
+      <div class="product"><img src="assets/products/judia-perona.jpg" alt="Judía Perona" loading="lazy"><span>Judía Perona</span></div>
+      <div class="product"><img src="assets/products/tomate-cherry.jpg" alt="Tomate cherry" loading="lazy"><span>Tomate cherry</span></div>
+      <div class="product"><img src="assets/products/granada.jpg" alt="Granada" loading="lazy"><span>Granada</span></div>
+      <div class="product"><img src="assets/products/patata-spunta.jpg" alt="Patata Spunta" loading="lazy"><span>Patata Spunta</span></div>
+      <div class="product"><img src="assets/products/patata-chrivia.jpg" alt="Patata Chrivia" loading="lazy"><span>Patata Chrivia</span></div>
+      <div class="product"><img src="assets/products/nabo.jpg" alt="Nabo" loading="lazy"><span>Nabo</span></div>
+      <div class="product"><img src="assets/products/boniato.jpg" alt="Boniato" loading="lazy"><span>Boniato</span></div>
+     </div>
+     <p class="note">Catálogo de productos previstos. No implica disponibilidad permanente ni stock confirmado. Origen, campaña, calibre, formato, certificaciones aplicables y cantidades se confirmarán en cada consulta.</p>
+    </div>
+   </div>
+  </div>
+  <div class="panel" id="panel-eu" role="tabpanel" aria-labelledby="tab-eu">
+   <div class="panelgrid">
+    <div class="panelintro">
+     <div><div class="eyebrow">Suministro bajo demanda</div><h3>Producto español e internacional para Europa.</h3><p>Coordinamos solicitudes de compradores europeos, buscando producto nacional español e internacional de acuerdo con sus necesidades.</p></div>
+     <small>DESTINOS · MERCADOS EUROPEOS</small>
+    </div>
+    <div class="product-area">
+     <h4>Cómo trabajamos</h4>
+     <div class="exportgrid">
+      <div class="exportcard"><div class="num">01 / ORIGEN ESPAÑA</div><h4>Producto nacional</h4><p>Frutas y hortalizas de origen español, seleccionadas según producto, campaña y requisitos del comprador.</p></div>
+      <div class="exportcard"><div class="num">02 / ORIGEN INTERNACIONAL</div><h4>Producto internacional</h4><p>Opciones de otros orígenes, incluido Marruecos, sujetas a disponibilidad y viabilidad de cada operación.</p></div>
+      <div class="exportcard"><div class="num">03 / SOLICITUD</div><h4>Necesidades concretas</h4><p>Producto, volumen, especificaciones, calendario y país de destino definidos con el comprador.</p></div>
+      <div class="exportcard"><div class="num">04 / PROPUESTA</div><h4>Confirmación comercial</h4><p>La oferta se prepara y confirma individualmente antes de cerrar cada operación.</p></div>
+     </div>
+     <p class="note">La oferta de exportación se estudia bajo consulta. No se presupone disponibilidad, certificación, logística ni condiciones comerciales hasta su confirmación.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="nosotros">
+ <div class="wrap aboutgrid">
+  <div class="aboutvisual"><img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=1000&q=85" alt="Cajas de productos hortofrutícolas frescos"></div>
+  <div class="aboutcopy">
+   <div class="eyebrow">MEDFRUITS GLOBAL</div>
+   <h2>Conectamos productores, proveedores y compradores.</h2>
+   <p>Somos un proyecto de trading hortofrutícola orientado a conectar oportunidades de suministro entre distintos orígenes y mercados. Nuestra actividad se centra en entender las necesidades de cada comprador y estudiar soluciones de abastecimiento según producto, temporada y volumen.</p>
+   <p>Trabajamos con una visión internacional, atención comercial directa y propuestas adaptadas a cada operación.</p>
+   <div class="values"><span>Trading B2B</span><span>Sourcing</span><span>Mercados europeos</span><span>Atención directa</span></div>
+  </div>
+ </div>
+</section>
+<section class="contact" id="contacto">
+ <div class="wrap contactgrid">
+  <div><div class="eyebrow">Hablemos de tu próxima operación</div><h2>¿Buscas un producto o un proveedor?</h2><p>Cuéntanos qué producto necesitas, el volumen aproximado y el país de destino. Estudiaremos tu solicitud y te responderemos con la información disponible.</p><a class="btn" href="https://wa.me/34612421012" target="_blank" rel="noopener">Iniciar conversación por WhatsApp →</a></div>
+  <div class="contactlinks">
+   <a class="contactlink" href="tel:+34612421012"><span>Teléfono</span><b>+34 612 42 10 12</b></a>
+   <a class="contactlink" href="https://wa.me/34612421012" target="_blank" rel="noopener"><span>WhatsApp</span><b>+34 612 42 10 12</b></a>
+   <a class="contactlink" href="mailto:medglobalfruits@gmail.com"><span>Email</span><b>medglobalfruits@gmail.com</b></a>
+   <a class="contactlink" href="https://www.instagram.com/medglobal.fruits/" target="_blank" rel="noopener"><span>Instagram</span><b>@medglobal.fruits</b></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap foot"><strong>MEDFRUITS GLOBAL</strong><span>International Fruit & Vegetable Trading</span><span>© <span id="year"></span> MEDFRUITS GLOBAL</span></div></footer>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+tabs.forEach(tab=>tab.addEventListener('click',()=>{
+ tabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab)));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.getElementById(tab.getAttribute('aria-controls')).classList.add('active');
+}));
+document.getElementById('menu').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
