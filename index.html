@@ -97,6 +97,16 @@ footer{background:#0b2418;color:#c5d3c9;padding:24px 0;font-size:11px}
   <nav id="nav">
    <a href="#inicio">Inicio</a><a href="#oferta">Nuestra oferta</a><a href="#nosotros">Quiénes somos</a><a href="#contacto" class="navcta">Contacto comercial</a>
   </nav>
+  <div style="display:flex;align-items:center;gap:6px;">
+  <select id="language" aria-label="Seleccionar idioma" style="border:1px solid #e6ebe4;border-radius:12px;padding:10px;background:white;color:#075b32;font-weight:700;cursor:pointer;">
+    <option value="es">🇪🇸 ES</option>
+    <option value="en">🇬🇧 EN</option>
+    <option value="fr">🇫🇷 FR</option>
+    <option value="nl">🇳🇱 NL</option>
+    <option value="de">🇩🇪 DE</option>
+    <option value="ar">🇸🇦 AR</option>
+  </select>
+</div>
   <button class="menu" id="menu" aria-label="Abrir menú">☰</button>
  </div>
 </header>
@@ -219,6 +229,192 @@ tabs.forEach(tab=>tab.addEventListener('click',()=>{
 }));
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
-document.getElementById('year').textContent=new Date().getFullYear();
+ const packs={
+en:{
+nav:["Home","Our offer","About us","Business contact"],
+hero:["International fruit & vegetable trading","Fruit & vegetables.","Connections without borders.","We connect international fruit and vegetable supply with the Spanish market and develop supply opportunities for buyers in other European countries.","Discover our offer","Contact us on WhatsApp"],
+trust:["International products in Spain","Initially focused on Moroccan origin","Spanish domestic products","Supply based on requests and availability","European exports","Operations on demand"],
+offer:["Our commercial offer","Two routes. One commitment.","We work with international produce for the Spanish market and coordinate export opportunities to other European markets on demand.","Spanish market","European exports","International origin","Products from Morocco for the Spanish market.","A selection of Moroccan fruit and vegetables for professional buyers in Spain. Availability is confirmed according to season, specifications and volume.","ORIGIN · MOROCCO / DESTINATION · SPAIN","Planned catalogue · Morocco"],
+products:["Watermelon","Melon","Daniela tomato","Maroc Late orange","Bobby bean","Perona bean","Cherry tomato","Pomegranate","Spunta potato","Chrivia potato","Turnip","Sweet potato"],
+note:"Planned product catalogue. This does not imply permanent availability or confirmed stock. Origin, season, size, packaging, applicable certifications and quantities will be confirmed for each enquiry.",
+export:["Supply on demand","Spanish and international products for Europe.","We coordinate European buyer requests, sourcing Spanish and international produce according to their needs.","DESTINATIONS · EUROPEAN MARKETS","How we work","01 / SPANISH ORIGIN","Domestic products","Spanish-origin fruit and vegetables selected according to product, season and buyer requirements.","02 / INTERNATIONAL ORIGIN","International products","Options from other origins, including Morocco, subject to availability and the feasibility of each operation.","03 / REQUEST","Specific requirements","Product, volume, specifications, schedule and destination country defined with the buyer.","04 / PROPOSAL","Commercial confirmation","The offer is prepared and confirmed individually before each operation.","Export offers are assessed upon enquiry. Availability, certifications, logistics and commercial terms are not assumed until confirmed."],
+about:["MEDFRUITS GLOBAL","Connecting producers, suppliers and buyers.","We are a fruit and vegetable trading project focused on connecting supply opportunities across different origins and markets. Our activity centres on understanding each buyer's needs and exploring supply solutions according to product, season and volume.","We work with an international vision, direct commercial contact and proposals tailored to each operation.","B2B Trading","Sourcing","European markets","Direct contact"],
+contact:["Let's discuss your next operation","Looking for a product or supplier?","Tell us which product you need, the approximate volume and destination country. We will assess your request and reply with the information available.","Start a WhatsApp conversation","Phone","WhatsApp","Email","Instagram","📍 Address"],
+footer:"International Fruit & Vegetable Trading"
+},
+fr:{
+nav:["Accueil","Notre offre","À propos","Contact commercial"],
+hero:["Commerce international de fruits et légumes","Fruits et légumes.","Des connexions sans frontières.","Nous relions l'offre internationale de fruits et légumes au marché espagnol et développons des opportunités d'approvisionnement pour les acheteurs d'autres pays européens.","Découvrir notre offre","WhatsApp"],
+trust:["Produits internationaux en Espagne","Priorité initiale à l'origine marocaine","Produits espagnols","Approvisionnement selon demande et disponibilité","Exportation européenne","Opérations à la demande"],
+offer:["Notre offre commerciale","Deux voies. Un même engagement.","Nous travaillons avec des produits internationaux pour le marché espagnol et coordonnons des opportunités d'exportation vers d'autres marchés européens à la demande.","Marché espagnol","Exportation européenne","Origine internationale","Produits du Maroc pour le marché espagnol.","Une sélection de fruits et légumes marocains pour les acheteurs professionnels en Espagne. Disponibilité confirmée selon la saison, les spécifications et les volumes.","ORIGINE · MAROC / DESTINATION · ESPAGNE","Catalogue prévisionnel · Maroc"],
+products:["Pastèque","Melon","Tomate Daniela","Orange Maroc Late","Haricot Bobby","Haricot Perona","Tomate cerise","Grenade","Pomme de terre Spunta","Pomme de terre Chrivia","Navet","Patate douce"],
+note:"Catalogue prévisionnel. Cela ne garantit ni disponibilité permanente ni stock confirmé. Origine, saison, calibre, format, certifications applicables et quantités seront confirmés pour chaque demande.",
+export:["Approvisionnement à la demande","Produits espagnols et internationaux pour l'Europe.","Nous coordonnons les demandes des acheteurs européens en recherchant des produits espagnols et internationaux selon leurs besoins.","DESTINATIONS · MARCHÉS EUROPÉENS","Notre méthode","01 / ORIGINE ESPAGNE","Produits nationaux","Fruits et légumes espagnols sélectionnés selon le produit, la campagne et les exigences de l'acheteur.","02 / ORIGINE INTERNATIONALE","Produits internationaux","Options d'autres origines, dont le Maroc, selon disponibilité et faisabilité de chaque opération.","03 / DEMANDE","Besoins précis","Produit, volume, spécifications, calendrier et pays de destination définis avec l'acheteur.","04 / PROPOSITION","Confirmation commerciale","L'offre est préparée et confirmée individuellement avant chaque opération.","Les offres d'exportation sont étudiées sur demande. Disponibilité, certifications, logistique et conditions commerciales ne sont confirmées qu'après validation."],
+about:["MEDFRUITS GLOBAL","Nous connectons producteurs, fournisseurs et acheteurs.","Nous sommes un projet de trading de fruits et légumes visant à relier des opportunités d'approvisionnement entre différentes origines et marchés. Notre activité se concentre sur les besoins de chaque acheteur et les solutions selon le produit, la saison et le volume.","Nous travaillons avec une vision internationale, un contact commercial direct et des propositions adaptées à chaque opération.","Trading B2B","Sourcing","Marchés européens","Contact direct"],
+contact:["Parlons de votre prochaine opération","Vous recherchez un produit ou un fournisseur ?","Indiquez le produit recherché, le volume approximatif et le pays de destination. Nous étudierons votre demande et répondrons avec les informations disponibles.","Démarrer une conversation WhatsApp","Téléphone","WhatsApp","Email","Instagram","📍 Adresse"],
+footer:"Commerce international de fruits et légumes"
+},
+nl:{
+nav:["Home","Ons aanbod","Over ons","Zakelijk contact"],
+hero:["Internationale handel in groenten en fruit","Groenten en fruit.","Verbindingen zonder grenzen.","We verbinden internationaal aanbod van groenten en fruit met de Spaanse markt en ontwikkelen leveringsmogelijkheden voor kopers in andere Europese landen.","Bekijk ons aanbod","WhatsApp-contact"],
+trust:["Internationale producten in Spanje","In eerste instantie gericht op Marokkaanse herkomst","Spaanse producten","Levering op aanvraag en beschikbaarheid","Europese export","Op aanvraag"],
+offer:["Ons commerciële aanbod","Twee routes. Eén commitment.","We leveren internationale producten voor de Spaanse markt en coördineren exportmogelijkheden naar andere Europese markten op aanvraag.","Spaanse markt","Europese export","Internationale herkomst","Producten uit Marokko voor de Spaanse markt.","Een selectie Marokkaanse groenten en fruit voor professionele kopers in Spanje. Beschikbaarheid wordt bevestigd op basis van seizoen, specificaties en volume.","HERKOMST · MAROKKO / BESTEMMING · SPANJE","Verwachte catalogus · Marokko"],
+products:["Watermeloen","Meloen","Daniela-tomaat","Maroc Late-sinaasappel","Bobby-boon","Perona-boon","Cherrytomaat","Granaatappel","Spunta-aardappel","Chrivia-aardappel","Raap","Zoete aardappel"],
+note:"Voorlopige productcatalogus. Dit betekent geen permanente beschikbaarheid of bevestigde voorraad. Herkomst, seizoen, maat, verpakking, certificeringen en hoeveelheden worden per aanvraag bevestigd.",
+export:["Levering op aanvraag","Spaanse en internationale producten voor Europa.","We coördineren aanvragen van Europese kopers en zoeken Spaanse en internationale producten volgens hun behoeften.","BESTEMMINGEN · EUROPESE MARKTEN","Onze werkwijze","01 / HERKOMST SPANJE","Spaanse producten","Spaanse groenten en fruit geselecteerd op product, seizoen en eisen van de koper.","02 / INTERNATIONALE HERKOMST","Internationale producten","Producten uit andere herkomsten, waaronder Marokko, afhankelijk van beschikbaarheid en haalbaarheid.","03 / AANVRAAG","Concrete behoeften","Product, volume, specificaties, planning en bestemmingsland worden met de koper bepaald.","04 / VOORSTEL","Commerciële bevestiging","Het aanbod wordt per transactie voorbereid en bevestigd.","Exportaanbiedingen worden op aanvraag beoordeeld. Beschikbaarheid, certificeringen, logistiek en commerciële voorwaarden worden pas bevestigd na verificatie."],
+about:["MEDFRUITS GLOBAL","We verbinden producenten, leveranciers en kopers.","We zijn een handelsproject voor groenten en fruit dat leveringsmogelijkheden tussen verschillende herkomsten en markten verbindt. We richten ons op de behoeften van kopers en oplossingen op basis van product, seizoen en volume.","We werken internationaal, met direct commercieel contact en voorstellen op maat.","B2B Trading","Sourcing","Europese markten","Direct contact"],
+contact:["Laten we uw volgende transactie bespreken","Zoekt u een product of leverancier?","Vertel ons welk product u zoekt, het geschatte volume en het bestemmingsland. We beoordelen uw aanvraag en reageren met beschikbare informatie.","Start WhatsApp-gesprek","Telefoon","WhatsApp","Email","Instagram","📍 Adres"],
+footer:"Internationale handel in groenten en fruit"
+},
+de:{
+nav:["Startseite","Unser Angebot","Über uns","Geschäftskontakt"],
+hero:["Internationaler Obst- und Gemüsehandel","Obst und Gemüse.","Verbindungen ohne Grenzen.","Wir verbinden internationales Obst- und Gemüseangebot mit dem spanischen Markt und entwickeln Liefermöglichkeiten für Käufer in anderen europäischen Ländern.","Unser Angebot entdecken","WhatsApp kontaktieren"],
+trust:["Internationale Produkte in Spanien","Zunächst mit Schwerpunkt Marokko","Spanische Produkte","Lieferung nach Anfrage und Verfügbarkeit","Europäischer Export","Auf Anfrage"],
+offer:["Unser Handelsangebot","Zwei Wege. Ein Versprechen.","Wir arbeiten mit internationalen Produkten für den spanischen Markt und koordinieren Exportmöglichkeiten in andere europäische Märkte auf Anfrage.","Spanischer Markt","Europäischer Export","Internationale Herkunft","Produkte aus Marokko für den spanischen Markt.","Eine Auswahl marokkanischer Obst- und Gemüseprodukte für professionelle Käufer in Spanien. Verfügbarkeit wird je nach Saison, Spezifikationen und Menge bestätigt.","HERKUNFT · MAROKKO / ZIEL · SPANIEN","Geplanter Katalog · Marokko"],
+products:["Wassermelone","Melone","Daniela-Tomate","Maroc-Late-Orange","Bobby-Bohne","Perona-Bohne","Kirschtomate","Granatapfel","Spunta-Kartoffel","Chrivia-Kartoffel","Rübe","Süßkartoffel"],
+note:"Geplanter Produktkatalog. Dies bedeutet keine dauerhafte Verfügbarkeit oder bestätigte Lagerbestände. Herkunft, Saison, Größe, Verpackung, geltende Zertifizierungen und Mengen werden für jede Anfrage bestätigt.",
+export:["Lieferung auf Anfrage","Spanische und internationale Produkte für Europa.","Wir koordinieren Anfragen europäischer Käufer und suchen spanische sowie internationale Produkte entsprechend ihren Anforderungen.","ZIELE · EUROPÄISCHE MÄRKTE","So arbeiten wir","01 / HERKUNFT SPANIEN","Spanische Produkte","Spanisches Obst und Gemüse, ausgewählt nach Produkt, Saison und Anforderungen des Käufers.","02 / INTERNATIONALE HERKUNFT","Internationale Produkte","Optionen aus anderen Herkunftsländern, einschließlich Marokko, je nach Verfügbarkeit und Machbarkeit.","03 / ANFRAGE","Konkrete Anforderungen","Produkt, Menge, Spezifikationen, Zeitplan und Zielland werden mit dem Käufer festgelegt.","04 / ANGEBOT","Handelsbestätigung","Das Angebot wird vor jeder Transaktion individuell erstellt und bestätigt.","Exportangebote werden auf Anfrage geprüft. Verfügbarkeit, Zertifizierungen, Logistik und Handelsbedingungen werden erst nach Bestätigung zugesichert."],
+about:["MEDFRUITS GLOBAL","Wir verbinden Produzenten, Lieferanten und Käufer.","Wir sind ein Obst- und Gemüsehandelsprojekt, das Liefermöglichkeiten zwischen verschiedenen Herkunftsländern und Märkten verbindet. Wir konzentrieren uns auf die Bedürfnisse jedes Käufers und Lösungen entsprechend Produkt, Saison und Menge.","Wir arbeiten mit internationaler Ausrichtung, direktem Kontakt und maßgeschneiderten Angeboten.","B2B Trading","Sourcing","Europäische Märkte","Direkter Kontakt"],
+contact:["Sprechen wir über Ihr nächstes Geschäft","Suchen Sie ein Produkt oder einen Lieferanten?","Teilen Sie uns das gewünschte Produkt, die ungefähre Menge und das Zielland mit. Wir prüfen Ihre Anfrage und antworten mit verfügbaren Informationen.","WhatsApp-Gespräch starten","Telefon","WhatsApp","Email","Instagram","📍 Adresse"],
+footer:"Internationaler Obst- und Gemüsehandel"
+},
+ar:{
+nav:["الرئيسية","منتجاتنا","من نحن","اتصال تجاري"],
+hero:["تجارة دولية للفواكه والخضروات","الفواكه والخضروات.","روابط بلا حدود.","نربط العرض الدولي للفواكه والخضروات بالسوق الإسباني ونطور فرص التوريد للمشترين في الدول الأوروبية الأخرى.","اكتشف منتجاتنا","تواصل عبر واتساب"],
+trust:["منتجات دولية في إسبانيا","تركيز أولي على المنتجات المغربية","منتجات إسبانية","التوريد حسب الطلب والتوفر","التصدير الأوروبي","حسب الطلب"],
+offer:["عرضنا التجاري","مساران. التزام واحد.","نعمل بالمنتجات الدولية للسوق الإسباني وننسق فرص التصدير إلى الأسواق الأوروبية الأخرى حسب الطلب.","السوق الإسباني","التصدير الأوروبي","مصدر دولي","منتجات من المغرب للسوق الإسباني.","مجموعة مختارة من الفواكه والخضروات المغربية للمشترين المحترفين في إسبانيا. يتم تأكيد التوفر وفق الموسم والمواصفات والكميات.","المصدر · المغرب / الوجهة · إسبانيا","كتالوج متوقع · المغرب"],
+products:["البطيخ","الشمام","طماطم دانييلا","برتقال ماروك ليت","فاصوليا بوبي","فاصوليا بيرونا","طماطم كرزية","الرمان","بطاطس سبونتا","بطاطس كريفيا","اللفت","البطاطا الحلوة"],
+note:"كتالوج منتجات متوقع. لا يعني ذلك توفرًا دائمًا أو مخزونًا مؤكدًا. سيتم تأكيد المصدر والموسم والحجم والتعبئة والشهادات والكميات لكل طلب.",
+export:["التوريد حسب الطلب","منتجات إسبانية ودولية لأوروبا.","ننسق طلبات المشترين الأوروبيين ونبحث عن المنتجات الإسبانية والدولية وفق احتياجاتهم.","الوجهات · الأسواق الأوروبية","كيف نعمل","01 / مصدر إسبانيا","منتجات محلية","فواكه وخضروات من إسبانيا يتم اختيارها وفق المنتج والموسم ومتطلبات المشتري.","02 / مصدر دولي","منتجات دولية","خيارات من مصادر أخرى بما في ذلك المغرب، حسب التوفر وإمكانية تنفيذ العملية.","03 / الطلب","احتياجات محددة","يتم تحديد المنتج والحجم والمواصفات والجدول الزمني وبلد الوجهة مع المشتري.","04 / العرض","التأكيد التجاري","يتم إعداد العرض وتأكيده بشكل فردي قبل كل عملية.","تتم دراسة عروض التصدير عند الطلب. لا يتم تأكيد التوفر أو الشهادات أو الخدمات اللوجستية أو الشروط التجارية إلا بعد التحقق."],
+about:["MEDFRUITS GLOBAL","نربط المنتجين والموردين والمشترين.","نحن مشروع تجارة للفواكه والخضروات يهدف إلى ربط فرص التوريد بين مصادر وأسواق مختلفة. نركز على فهم احتياجات المشتري ودراسة الحلول وفق المنتج والموسم والكمية.","نعمل برؤية دولية وتواصل تجاري مباشر وعروض تناسب كل عملية.","تجارة B2B","توفير المنتجات","الأسواق الأوروبية","تواصل مباشر"],
+contact:["لنتحدث عن عمليتك القادمة","هل تبحث عن منتج أو مورد؟","أخبرنا بالمنتج المطلوب والكمية التقريبية وبلد الوجهة. سنراجع طلبك ونرد بالمعلومات المتاحة.","ابدأ محادثة واتساب","الهاتف","واتساب","البريد الإلكتروني","إنستغرام","📍 العنوان"],
+footer:"التجارة الدولية للفواكه والخضروات"
+}
+};
+const selectors=[
+"#nav a",
+".hero .eyebrow",
+"h1",
+".hero .lead",
+".actions .btn",
+".trustitem b",
+".trustitem span",
+".tabs-section .sectionhead .eyebrow",
+".tabs-section .sectionhead h2",
+".tabs-section .sectionhead p",
+".tab",
+"#panel-es .panelintro .eyebrow",
+"#panel-es .panelintro h3",
+"#panel-es .panelintro p",
+"#panel-es .panelintro small",
+"#panel-es .product-area h4",
+".product span",
+"#panel-es .note",
+"#panel-eu .panelintro .eyebrow",
+"#panel-eu .panelintro h3",
+"#panel-eu .panelintro p",
+"#panel-eu .panelintro small",
+"#panel-eu .product-area h4",
+".exportcard .num",
+".exportcard h4",
+".exportcard p",
+"#panel-eu .note",
+"#nosotros .eyebrow",
+".aboutcopy h2",
+".aboutcopy p",
+".values span",
+".contact .eyebrow",
+".contact h2",
+".contact p",
+".contact .btn",
+".contactlink span",
+"footer .foot span:nth-child(2)"
+];
+
+const originals=selectors.map(s=>[
+s,[...document.querySelectorAll(s)].map(e=>e.innerHTML)
+]);
+
+function setLanguage(lang){
+if(lang==="es"){
+originals.forEach(([s,a])=>{
+document.querySelectorAll(s).forEach((e,i)=>{
+if(a[i]!==undefined)e.innerHTML=a[i];
+});
+});
+document.documentElement.lang="es";
+document.documentElement.dir="ltr";
+document.getElementById("language").value="es";
+return;
+}
+
+const t=packs[lang];
+if(!t)return;
+
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+
+function put(s,a){
+document.querySelectorAll(s).forEach((e,i)=>{
+if(a[i]!==undefined)e.textContent=a[i];
+});
+}
+
+put("#nav a",t.nav);
+put(".hero .eyebrow",[t.hero[0]]);
+document.querySelector("h1").innerHTML=t.hero[1]+"<br><em>"+t.hero[2]+"</em>";
+put(".hero .lead",[t.hero[3]]);
+
+const buttons=document.querySelectorAll(".actions .btn");
+buttons[0].innerHTML=t.hero[4]+" <span>→</span>";
+buttons[1].textContent=t.hero[5];
+
+put(".trustitem b",t.trust.filter((v,i)=>i%2===0));
+put(".trustitem span",t.trust.filter((v,i)=>i%2===1));
+
+put(".tabs-section .sectionhead .eyebrow",[t.offer[0]]);
+put(".tabs-section .sectionhead h2",[t.offer[1]]);
+put(".tabs-section .sectionhead p",[t.offer[2]]);
+put(".tab",t.offer.slice(3,5));
+
+put("#panel-es .panelintro .eyebrow",[t.offer[5]]);
+put("#panel-es .panelintro h3",[t.offer[6]]);
+put("#panel-es .panelintro p",[t.offer[7]]);
+put("#panel-es .panelintro small",[t.offer[8]]);
+put("#panel-es .product-area h4",[t.offer[9]]);
+put(".product span",t.products);
+put("#panel-es .note",[t.note]);
+
+put("#panel-eu .panelintro .eyebrow",[t.export[0]]);
+put("#panel-eu .panelintro h3",[t.export[1]]);
+put("#panel-eu .panelintro p",[t.export[2]]);
+put("#panel-eu .panelintro small",[t.export[3]]);
+put("#panel-eu .product-area h4",[t.export[4]]);
+
+document.querySelectorAll(".exportcard").forEach((e,i)=>{
+e.querySelector(".num").textContent=t.export[5+i*3];
+e.querySelector("h4").textContent=t.export[6+i*3];
+e.querySelector("p").textContent=t.export[7+i*3];
+});
+
+put("#panel-eu .note",[t.export[17]]);
+
+put("#nosotros .eyebrow",[t.about[0]]);
+put(".aboutcopy h2",[t.about[1]]);
+put(".aboutcopy p",t.about.slice(2,4));
+put(".values span",t.about.slice(4,8));
+
+put(".contact .eyebrow",[t.contact[0]]);
+put(".contact h2",[t.contact[1]]);
+put(".contact p",[t.contact[2]]);
+document.querySelector(".contact .btn").textContent=t.contact[3]+" →";
+put(".contactlink span",t.contact.slice(4,9));
+
+put("footer .foot span:nth-child(2)",[t.footer]);
+}
+
+document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+document.getElementById("language").value="es";
+document.getElementById("year").textContent=new Date().getFullYear();
 </script>
 </body></html>
